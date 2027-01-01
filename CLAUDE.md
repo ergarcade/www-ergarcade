@@ -130,11 +130,8 @@ skill (`.claude/skills/add-tool-card/SKILL.md`) rather than re-deriving it.
 Short version:
 
 1. In the tool's own repo: confirm it works locally and its tests pass.
-2. Add a `deploy-pages.yml` GitHub Actions workflow to the tool's repo (copy
-   an existing one, e.g. `pm5-base`'s or `virtual-monitor`'s, and adjust the
-   build step's file list for that repo's layout). The repo must be public
-   for Pages-via-Actions to work on the free plan. Enable Pages with
-   `gh api -X POST repos/ergarcade/<repo>/pages -f build_type=workflow`.
+2. Check it is live at `https://ergarcade.github.io/<slug>/`. The workspace's
+   `launch-product` skill makes the repo public and turns on Pages.
 3. Screenshot the running app with Playwright (headless Chromium, viewport
    800×450, dark `colorScheme`) using its Mock transport so no hardware is
    needed — run it for a few simulated minutes first so the numbers look
